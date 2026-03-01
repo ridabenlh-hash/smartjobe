@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartJob – Recrutement Intelligent</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c14;
+    --surface: #0e1520;
+    --surface2: #141d2e;
+    --accent: #00d4ff;
+    --accent2: #7b61ff;
+    --accent3: #00ffa3;
+    --text: #e8edf5;
+    --muted: #7a8899;
+    --border: rgba(255,255,255,0.07);
+    --glow: 0 0 40px rgba(0,212,255,0.15);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* BG mesh */
+  body::before {
+    content:'';
+    position:fixed;
+    inset:0;
+    background:
+      radial-gradient(ellipse 600px 400px at 10% 20%, rgba(0,212,255,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 500px 500px at 90% 80%, rgba(123,97,255,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 400px 300px at 50% 50%, rgba(0,255,163,0.03) 0%, transparent 70%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* NAV */
+  nav {
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 60px;
+    background: rgba(8,12,20,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family:'Syne',sans-serif;
+    font-size:1.6rem;
+    font-weight:800;
+    letter-spacing:-0.02em;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+
+  .logo-dot {
+    display:inline-block;
+    width:8px; height:8px;
+    border-radius:50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100%{opacity:1;transform:scale(1)}
+    50%{opacity:0.6;transform:scale(1.3)}
+  }
+
+  .nav-links {
+    display:flex;
+    gap:36px;
+    list-style:none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration:none;
+    font-size:0.9rem;
+    font-weight:500;
+    transition: color 0.2s;
+    letter-spacing:0.02em;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+
+  .btn-outline {
+    padding:9px 22px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:transparent;
+    color:var(--text);
+    font-family:'DM Sans',sans-serif;
+    font-size:0.875rem;
+    font-weight:500;
+    cursor:pointer;
+    transition:all 0.2s;
+    text-decoration:none;
+  }
+  .btn-outline:hover { border-color:var(--accent); color:var(--accent); }
+
+  .btn-primary {
+    padding:9px 22px;
+    border:none;
+    border-radius:8px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    color: #000;
+    font-family:'DM Sans',sans-serif;
+    font-size:0.875rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:all 0.2s;
+    text-decoration:none;
+    position:relative;
+    overflow:hidden;
+  }
+  .btn-primary::after {
+    content:'';
+    position:absolute;
+    inset:0;
+    background:rgba(255,255,255,0);
+    transition:background 0.2s;
+  }
+  .btn-primary:hover::after { background:rgba(255,255,255,0.15); }
+
+  /* HERO */
+  .hero {
+    position:relative;
+    z-index:1;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:120px 60px 80px;
+    overflow:hidden;
+  }
+
+  .hero-grid {
+    position:absolute;
+    inset:0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 50px 50px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 100%);
+    opacity:0.4;
+  }
+
+  .hero-content {
+    max-width:700px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(30px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .badge {
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:6px 14px;
+    border:1px solid rgba(0,212,255,0.3);
+    border-radius:100px;
+    background: rgba(0,212,255,0.08);
+    font-size:0.8rem;
+    color:var(--accent);
+    font-weight:500;
+    margin-bottom:28px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+  }
+
+  .badge-dot {
+    width:6px; height:6px;
+    border-radius:50%;
+    background:var(--accent3);
+    box-shadow:0 0 8px var(--accent3);
+    animation:pulse 1.5s infinite;
+  }
+
+  h1 {
+    font-family:'Syne',sans-serif;
+    font-size:clamp(2.8rem, 5vw, 4.5rem);
+    font-weight:800;
+    line-height:1.08;
+    letter-spacing:-0.03em;
+    margin-bottom:24px;
+  }
+
+  h1 .highlight {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 60%, var(--accent3) 100%);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+
+  .hero-desc {
+    font-size:1.1rem;
+    color:var(--muted);
+    max-width:520px;
+    margin-bottom:40px;
+    line-height:1.7;
+  }
+
+  .hero-actions {
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+
+  .btn-lg {
+    padding:14px 32px;
+    font-size:1rem;
+    border-radius:10px;
+  }
+
+  .hero-stats {
+    display:flex;
+    gap:48px;
+    margin-top:70px;
+    padding-top:40px;
+    border-top:1px solid var(--border);
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .stat-value {
+    font-family:'Syne',sans-serif;
+    font-size:2.2rem;
+    font-weight:800;
+    letter-spacing:-0.03em;
+    background: linear-gradient(135deg, var(--text) 0%, var(--muted) 100%);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+
+  .stat-label {
+    font-size:0.85rem;
+    color:var(--muted);
+    margin-top:2px;
+  }
+
+  /* Hero visual card */
+  .hero-visual {
+    position:absolute;
+    right:-20px;
+    top:50%;
+    transform:translateY(-50%);
+    width:500px;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+
+  .match-card {
+    background: var(--surface);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:24px;
+    margin-bottom:14px;
+    position:relative;
+    overflow:hidden;
+    transition:transform 0.2s;
+  }
+  .match-card::before {
+    content:'';
+    position:absolute;
+    top:0; left:0; right:0;
+    height:2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .match-card:hover { transform:translateX(-4px); }
+
+  .match-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:12px;
+  }
+
+  .company-name {
+    font-family:'Syne',sans-serif;
+    font-weight:700;
+    font-size:1.05rem;
+  }
+
+  .company-role {
+    font-size:0.85rem;
+    color:var(--muted);
+    margin-top:2px;
+  }
+
+  .match-pct {
+    font-family:'Syne',sans-serif;
+    font-weight:800;
+    font-size:1.4rem;
+    color:var(--accent3);
+  }
+
+  .match-bar-wrap {
+    height:4px;
+    background:rgba(255,255,255,0.05);
+    border-radius:4px;
+    overflow:hidden;
+    margin-top:10px;
+  }
+
+  .match-bar {
+    height:100%;
+    border-radius:4px;
+    background:linear-gradient(90deg, var(--accent3), var(--accent));
+  }
+
+  .tags {
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+    margin-top:10px;
+  }
+
+  .tag {
+    padding:3px 10px;
+    border-radius:100px;
+    background:rgba(0,212,255,0.08);
+    border:1px solid rgba(0,212,255,0.15);
+    font-size:0.75rem;
+    color:var(--accent);
+  }
+
+  /* SECTION STYLES */
+  section {
+    position:relative;
+    z-index:1;
+    padding:100px 60px;
+  }
+
+  .section-label {
+    font-size:0.78rem;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    color:var(--accent);
+    margin-bottom:14px;
+  }
+
+  h2 {
+    font-family:'Syne',sans-serif;
+    font-size:clamp(2rem, 3.5vw, 3rem);
+    font-weight:800;
+    letter-spacing:-0.03em;
+    line-height:1.1;
+    margin-bottom:18px;
+  }
+
+  .section-desc {
+    color:var(--muted);
+    font-size:1.05rem;
+    max-width:500px;
+    line-height:1.7;
+    margin-bottom:60px;
+  }
+
+  /* HOW IT WORKS */
+  .steps-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:2px;
+    background:var(--border);
+    border:1px solid var(--border);
+    border-radius:16px;
+    overflow:hidden;
+  }
+
+  .step {
+    background:var(--surface);
+    padding:36px 32px;
+    position:relative;
+    transition:background 0.2s;
+  }
+  .step:hover { background:var(--surface2); }
+
+  .step-num {
+    font-family:'Syne',sans-serif;
+    font-size:3.5rem;
+    font-weight:800;
+    color:rgba(255,255,255,0.05);
+    line-height:1;
+    margin-bottom:16px;
+    letter-spacing:-0.05em;
+  }
+
+  .step-icon {
+    width:44px; height:44px;
+    border-radius:10px;
+    background:linear-gradient(135deg, rgba(0,212,255,0.15), rgba(123,97,255,0.15));
+    border:1px solid rgba(0,212,255,0.2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.3rem;
+    margin-bottom:18px;
+  }
+
+  .step-title {
+    font-family:'Syne',sans-serif;
+    font-weight:700;
+    font-size:1.05rem;
+    margin-bottom:10px;
+  }
+
+  .step-desc {
+    font-size:0.875rem;
+    color:var(--muted);
+    line-height:1.6;
+  }
+
+  /* FEATURES */
+  .features-layout {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+
+  .feature-card {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:32px;
+    transition:all 0.25s;
+    position:relative;
+    overflow:hidden;
+  }
+  .feature-card:hover {
+    border-color:rgba(0,212,255,0.2);
+    box-shadow:var(--glow);
+    transform:translateY(-2px);
+  }
+  .feature-card.large {
+    grid-column:span 2;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+  }
+
+  .feature-icon {
+    font-size:2rem;
+    margin-bottom:18px;
+    display:block;
+  }
+
+  .feature-title {
+    font-family:'Syne',sans-serif;
+    font-weight:700;
+    font-size:1.15rem;
+    margin-bottom:10px;
+  }
+
+  .feature-desc {
+    font-size:0.9rem;
+    color:var(--muted);
+    line-height:1.6;
+  }
+
+  /* AI VISUAL */
+  .ai-visual {
+    background:var(--surface2);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:28px;
+  }
+
+  .ai-profile-bar {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 16px;
+    background:rgba(255,255,255,0.03);
+    border-radius:10px;
+    margin-bottom:10px;
+    border:1px solid var(--border);
+  }
+
+  .ai-bar-label {
+    font-size:0.82rem;
+    font-weight:500;
+    min-width:100px;
+  }
+
+  .ai-bar-track {
+    flex:1;
+    height:6px;
+    background:rgba(255,255,255,0.05);
+    border-radius:6px;
+    overflow:hidden;
+  }
+
+  .ai-bar-fill {
+    height:100%;
+    border-radius:6px;
+  }
+
+  .ai-bar-pct {
+    font-size:0.8rem;
+    color:var(--muted);
+    min-width:36px;
+    text-align:right;
+  }
+
+  /* AUDIENCE */
+  .audience-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+  }
+
+  .audience-card {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:48px 40px;
+    position:relative;
+    overflow:hidden;
+    transition:all 0.25s;
+  }
+
+  .audience-card:hover {
+    transform:translateY(-4px);
+    box-shadow:0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .audience-card::after {
+    content:'';
+    position:absolute;
+    bottom:0; left:0; right:0;
+    height:3px;
+  }
+
+  .audience-card.candidates::after {
+    background:linear-gradient(90deg, var(--accent3), var(--accent));
+  }
+
+  .audience-card.companies::after {
+    background:linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+
+  .audience-emoji {
+    font-size:3rem;
+    margin-bottom:20px;
+    display:block;
+  }
+
+  .audience-title {
+    font-family:'Syne',sans-serif;
+    font-weight:800;
+    font-size:1.6rem;
+    margin-bottom:14px;
+    letter-spacing:-0.02em;
+  }
+
+  .audience-desc {
+    color:var(--muted);
+    margin-bottom:28px;
+    line-height:1.7;
+  }
+
+  .checklist {
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .checklist li {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:0.9rem;
+  }
+
+  .check-icon {
+    width:20px; height:20px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--accent3), var(--accent));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:0.65rem;
+    color:#000;
+    flex-shrink:0;
+    font-weight:700;
+  }
+
+  /* STATS SECTION */
+  .stats-section {
+    background:var(--surface);
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    padding:80px 60px;
+  }
+
+  .stats-grid {
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:0;
+  }
+
+  .stat-item {
+    padding:20px 40px;
+    text-align:center;
+    border-right:1px solid var(--border);
+  }
+  .stat-item:last-child { border-right:none; }
+
+  .stat-number {
+    font-family:'Syne',sans-serif;
+    font-size:3rem;
+    font-weight:800;
+    letter-spacing:-0.04em;
+    background:linear-gradient(135deg, var(--text), var(--muted));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+
+  .stat-accent {
+    -webkit-text-fill-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .stat-text {
+    font-size:0.85rem;
+    color:var(--muted);
+    margin-top:4px;
+  }
+
+  /* DASHBOARD PREVIEW */
+  .dashboard-preview {
+    background:var(--surface2);
+    border:1px solid var(--border);
+    border-radius:16px;
+    overflow:hidden;
+    margin-top:60px;
+  }
+
+  .dash-header {
+    background:var(--surface);
+    padding:14px 20px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+
+  .dash-dot {
+    width:10px; height:10px;
+    border-radius:50%;
+  }
+
+  .dash-body {
+    padding:28px;
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:20px;
+    min-height:320px;
+  }
+
+  .dash-sidebar {
+    border-right:1px solid var(--border);
+    padding-right:20px;
+  }
+
+  .dash-nav-item {
+    padding:9px 12px;
+    border-radius:8px;
+    font-size:0.82rem;
+    margin-bottom:4px;
+    cursor:pointer;
+    color:var(--muted);
+    transition:all 0.15s;
+  }
+
+  .dash-nav-item.active {
+    background:rgba(0,212,255,0.08);
+    color:var(--accent);
+    border:1px solid rgba(0,212,255,0.15);
+  }
+
+  .dash-main {
+    padding-left:8px;
+  }
+
+  .dash-title {
+    font-family:'Syne',sans-serif;
+    font-weight:700;
+    font-size:1.1rem;
+    margin-bottom:18px;
+  }
+
+  .job-row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px 16px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:10px;
+    margin-bottom:8px;
+  }
+
+  .job-info { font-size:0.85rem; }
+  .job-title-sm { font-weight:600; }
+  .job-company-sm { color:var(--muted); font-size:0.78rem; margin-top:2px; }
+
+  .pct-badge {
+    padding:4px 10px;
+    border-radius:100px;
+    font-size:0.78rem;
+    font-weight:600;
+  }
+
+  .pct-green { background:rgba(0,255,163,0.1); color:var(--accent3); border:1px solid rgba(0,255,163,0.2); }
+  .pct-blue  { background:rgba(0,212,255,0.1); color:var(--accent);  border:1px solid rgba(0,212,255,0.2); }
+  .pct-purple{ background:rgba(123,97,255,0.1); color:var(--accent2); border:1px solid rgba(123,97,255,0.2); }
+
+  /* CTA SECTION */
+  .cta-section {
+    text-align:center;
+    padding:120px 60px;
+    background:var(--surface);
+    border-top:1px solid var(--border);
+  }
+
+  .cta-section h2 {
+    max-width:700px;
+    margin:0 auto 20px;
+  }
+
+  .cta-section .section-desc {
+    margin:0 auto 44px;
+  }
+
+  .cta-buttons {
+    display:flex;
+    gap:14px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  /* FOOTER */
+  footer {
+    background:var(--bg);
+    border-top:1px solid var(--border);
+    padding:60px;
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:40px;
+  }
+
+  .footer-brand .logo { margin-bottom:14px; }
+
+  .footer-desc {
+    font-size:0.875rem;
+    color:var(--muted);
+    line-height:1.7;
+    max-width:280px;
+  }
+
+  .footer-col h4 {
+    font-family:'Syne',sans-serif;
+    font-size:0.85rem;
+    font-weight:700;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:16px;
+  }
+
+  .footer-col ul {
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .footer-col a {
+    font-size:0.875rem;
+    color:var(--muted);
+    text-decoration:none;
+    transition:color 0.2s;
+  }
+  .footer-col a:hover { color:var(--text); }
+
+  .footer-bottom {
+    grid-column:1/-1;
+    border-top:1px solid var(--border);
+    padding-top:28px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+
+  .footer-bottom p {
+    font-size:0.82rem;
+    color:var(--muted);
+  }
+
+  /* RESPONSIVE */
+  @media(max-width:900px) {
+    nav { padding:16px 24px; }
+    .nav-links { display:none; }
+    section, footer { padding:70px 24px; }
+    .hero { padding:100px 24px 60px; }
+    .hero-visual { display:none; }
+    .features-layout { grid-template-columns:1fr; }
+    .feature-card.large { grid-column:span 1; grid-template-columns:1fr; }
+    .audience-grid { grid-template-columns:1fr; }
+    .stats-grid { grid-template-columns:1fr 1fr; }
+    .stat-item { border-right:none; border-bottom:1px solid var(--border); }
+    .stat-item:nth-child(even) { border-right:none; }
+    .steps-grid { grid-template-columns:1fr; }
+    footer { grid-template-columns:1fr 1fr; }
+    .footer-brand { grid-column:1/-1; }
+    .footer-bottom { flex-direction:column; gap:10px; text-align:center; }
+    .stats-section { padding:60px 24px; }
+    h1 { font-size:2.5rem; }
+    .hero-stats { gap:28px; }
+  }
+
+  @media(max-width:560px) {
+    .stats-grid { grid-template-columns:1fr; }
+    footer { grid-template-columns:1fr; }
+    .cta-buttons { flex-direction:column; align-items:center; }
+  }
+
+  /* Scroll animation */
+  .reveal {
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity:1;
+    transform:translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    Smart<span style="color:var(--accent)">Job</span>
+    <span class="logo-dot"></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+    <li><a href="#comment">Comment ça marche</a></li>
+    <li><a href="#entreprises">Entreprises</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="#connexion" class="btn-outline">Connexion</a>
+    <a href="#inscription" class="btn-primary">Inscription gratuite</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="badge"><span class="badge-dot"></span>Plateforme IA · Matching intelligent</div>
+    <h1>
+      Votre carrière,<br>
+      <span class="highlight">propulsée par l'IA.</span>
+    </h1>
+    <p class="hero-desc">
+      Bienvenue sur SmartJob – La plateforme intelligente qui vous propose les offres d'emploi adaptées à votre profil. Fini les candidatures sans réponse.
+    </p>
+    <div class="hero-actions">
+      <a href="#inscription" class="btn-primary btn-lg">Commencer gratuitement →</a>
+      <a href="#comment" class="btn-outline btn-lg">Voir comment ça marche</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-value">12K+</div>
+        <div class="stat-label">Candidats actifs</div>
+      </div>
+      <div>
+        <div class="stat-value">850+</div>
+        <div class="stat-label">Entreprises partenaires</div>
+      </div>
+      <div>
+        <div class="stat-value">94%</div>
+        <div class="stat-label">Taux de satisfaction</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating match cards -->
+  <div class="hero-visual">
+    <div class="match-card">
+      <div class="match-header">
+        <div>
+          <div class="company-name">TotalEnergies</div>
+          <div class="company-role">Ingénieur Data Science</div>
+        </div>
+        <div class="match-pct">96%</div>
+      </div>
+      <div class="match-bar-wrap">
+        <div class="match-bar" style="width:96%"></div>
+      </div>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Machine Learning</span>
+        <span class="tag">SQL</span>
+      </div>
+    </div>
+    <div class="match-card" style="opacity:0.85;transform:scale(0.97) translateX(10px)">
+      <div class="match-header">
+        <div>
+          <div class="company-name">Orange</div>
+          <div class="company-role">Développeur Full-Stack</div>
+        </div>
+        <div class="match-pct" style="color:var(--accent)">88%</div>
+      </div>
+      <div class="match-bar-wrap">
+        <div class="match-bar" style="width:88%;background:linear-gradient(90deg,var(--accent),var(--accent2))"></div>
+      </div>
+      <div class="tags">
+        <span class="tag">React</span>
+        <span class="tag">Node.js</span>
+      </div>
+    </div>
+    <div class="match-card" style="opacity:0.65;transform:scale(0.94) translateX(20px)">
+      <div class="match-header">
+        <div>
+          <div class="company-name">Capgemini</div>
+          <div class="company-role">Chef de Projet IT</div>
+        </div>
+        <div class="match-pct" style="color:var(--accent2)">81%</div>
+      </div>
+      <div class="match-bar-wrap">
+        <div class="match-bar" style="width:81%;background:linear-gradient(90deg,var(--accent2),var(--accent))"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS BAND -->
+<div class="stats-section reveal">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-number"><span class="stat-accent">+</span>12 000</div>
+      <div class="stat-text">Candidats inscrits</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">850</div>
+      <div class="stat-text">Entreprises partenaires</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">3 200</div>
+      <div class="stat-text">Offres actives en ce moment</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number"><span class="stat-accent">94</span>%</div>
+      <div class="stat-text">De satisfaction utilisateur</div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="comment">
+  <div class="section-label reveal">Comment ça marche</div>
+  <h2 class="reveal">Simple. Rapide.<br><span style="color:var(--accent)">Intelligent.</span></h2>
+  <p class="section-desc reveal">En 4 étapes, notre IA analyse votre profil et vous connecte aux meilleures opportunités.</p>
+  <div class="steps-grid reveal">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">📋</div>
+      <div class="step-title">Créez votre profil</div>
+      <div class="step-desc">Inscrivez-vous en quelques minutes. Renseignez vos compétences, diplômes et expériences – ou importez directement votre CV.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">🤖</div>
+      <div class="step-title">Analyse IA de votre profil</div>
+      <div class="step-desc">Notre intelligence artificielle analyse vos données pour extraire vos points forts et vos domaines de prédilection.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">🎯</div>
+      <div class="step-title">Matching intelligent</div>
+      <div class="step-desc">Les offres d'emploi sont classées par taux de compatibilité. Plus le score est élevé, mieux le poste correspond à votre profil.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-icon">🚀</div>
+      <div class="step-title">Postulez & suivez</div>
+      <div class="step-desc">Postulez en un clic et suivez l'état de vos candidatures depuis votre tableau de bord personnalisé.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="fonctionnalites" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="section-label reveal">Fonctionnalités</div>
+  <h2 class="reveal">Tout ce dont vous<br>avez besoin.</h2>
+  <p class="section-desc reveal">Une suite complète d'outils conçus pour optimiser votre recherche d'emploi ou votre recrutement.</p>
+
+  <div class="features-layout reveal">
+    <div class="feature-card large">
+      <div>
+        <span class="feature-icon">🧠</span>
+        <div class="feature-title">Analyse IA & Matching</div>
+        <p class="feature-desc">Notre moteur de matching compare plus de 200 critères – compétences techniques, soft skills, secteur, localisation, niveau d'études – pour calculer un score de compatibilité précis entre candidats et offres.</p>
+        <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+          <span style="padding:6px 14px;border:1px solid var(--border);border-radius:100px;font-size:0.78rem;color:var(--muted)">Natural Language Processing</span>
+          <span style="padding:6px 14px;border:1px solid var(--border);border-radius:100px;font-size:0.78rem;color:var(--muted)">Algorithme de scoring</span>
+          <span style="padding:6px 14px;border:1px solid var(--border);border-radius:100px;font-size:0.78rem;color:var(--muted)">ML adaptatif</span>
+        </div>
+      </div>
+      <div class="ai-visual">
+        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:14px;text-transform:uppercase;letter-spacing:0.06em">Analyse de profil · IA SmartJob</div>
+        <div class="ai-profile-bar">
+          <span class="ai-bar-label">Compétences tech</span>
+          <div class="ai-bar-track"><div class="ai-bar-fill" style="width:92%;background:linear-gradient(90deg,var(--accent3),var(--accent))"></div></div>
+          <span class="ai-bar-pct">92%</span>
+        </div>
+        <div class="ai-profile-bar">
+          <span class="ai-bar-label">Expérience</span>
+          <div class="ai-bar-track"><div class="ai-bar-fill" style="width:78%;background:linear-gradient(90deg,var(--accent),var(--accent2))"></div></div>
+          <span class="ai-bar-pct">78%</span>
+        </div>
+        <div class="ai-profile-bar">
+          <span class="ai-bar-label">Formation</span>
+          <div class="ai-bar-track"><div class="ai-bar-fill" style="width:95%;background:linear-gradient(90deg,var(--accent2),#ff6bff)"></div></div>
+          <span class="ai-bar-pct">95%</span>
+        </div>
+        <div class="ai-profile-bar">
+          <span class="ai-bar-label">Soft Skills</span>
+          <div class="ai-bar-track"><div class="ai-bar-fill" style="width:85%;background:linear-gradient(90deg,var(--accent3),#ffda4f)"></div></div>
+          <span class="ai-bar-pct">85%</span>
+        </div>
+        <div style="margin-top:18px;padding:14px 16px;background:rgba(0,255,163,0.05);border:1px solid rgba(0,255,163,0.15);border-radius:10px">
+          <span style="font-size:0.82rem;color:var(--accent3);font-weight:600">✓ Score global : 87% · Profil Excellent</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-icon">📊</span>
+      <div class="feature-title">Tableau de bord candidat</div>
+      <p class="feature-desc">Suivez toutes vos candidatures en temps réel – statuts, retours, entretiens planifiés – depuis un espace centralisé et intuitif.</p>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-icon">🔔</span>
+      <div class="feature-title">Notifications intelligentes</div>
+      <p class="feature-desc">Recevez des alertes personnalisées dès qu'une offre correspondant à votre profil est publiée, sans jamais manquer une opportunité.</p>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-icon">📄</span>
+      <div class="feature-title">Import de CV automatique</div>
+      <p class="feature-desc">Téléchargez votre CV en PDF ou Word, notre IA l'analyse et renseigne automatiquement votre profil en quelques secondes.</p>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-icon">🏢</span>
+      <div class="feature-title">Espace entreprise complet</div>
+      <p class="feature-desc">Publiez vos offres, accédez aux candidats les plus compatibles, gérez vos recrutements et suivez vos KPIs depuis un dashboard dédié.</p>
+    </div>
+  </div>
+
+  <!-- Dashboard preview -->
+  <div class="dashboard-preview reveal">
+    <div class="dash-header">
+      <div class="dash-dot" style="background:#ff6058"></div>
+      <div class="dash-dot" style="background:#ffbc2e"></div>
+      <div class="dash-dot" style="background:#28c840"></div>
+      <span style="font-size:0.78rem;color:var(--muted);margin-left:12px">SmartJob · Tableau de bord</span>
+    </div>
+    <div class="dash-body">
+      <div class="dash-sidebar">
+        <div style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px">Navigation</div>
+        <div class="dash-nav-item active">🎯 Mes offres</div>
+        <div class="dash-nav-item">📋 Candidatures</div>
+        <div class="dash-nav-item">👤 Mon profil</div>
+        <div class="dash-nav-item">🔔 Alertes</div>
+        <div class="dash-nav-item">📊 Statistiques</div>
+        <div style="margin-top:24px;padding:14px;background:rgba(0,212,255,0.05);border:1px solid rgba(0,212,255,0.1);border-radius:8px">
+          <div style="font-size:0.75rem;color:var(--accent);font-weight:600;margin-bottom:6px">Score profil</div>
+          <div style="font-family:Syne,sans-serif;font-size:1.8rem;font-weight:800;color:var(--accent3)">87%</div>
+          <div style="font-size:0.7rem;color:var(--muted)">Excellent</div>
+        </div>
+      </div>
+      <div class="dash-main">
+        <div class="dash-title">Offres recommandées pour vous</div>
+        <div class="job-row">
+          <div class="job-info">
+            <div class="job-title-sm">Data Scientist</div>
+            <div class="job-company-sm">TotalEnergies · Paris</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="pct-badge pct-green">96% match</span>
+            <a href="#" class="btn-primary" style="padding:6px 14px;font-size:0.78rem;border-radius:6px;">Postuler</a>
+          </div>
+        </div>
+        <div class="job-row">
+          <div class="job-info">
+            <div class="job-title-sm">Développeur Full-Stack</div>
+            <div class="job-company-sm">Orange · Lyon</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="pct-badge pct-blue">88% match</span>
+            <a href="#" class="btn-outline" style="padding:6px 14px;font-size:0.78rem;border-radius:6px;text-decoration:none">Voir</a>
+          </div>
+        </div>
+        <div class="job-row">
+          <div class="job-info">
+            <div class="job-title-sm">Chef de Projet Digital</div>
+            <div class="job-company-sm">Capgemini · Télétravail</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="pct-badge pct-purple">81% match</span>
+            <a href="#" class="btn-outline" style="padding:6px 14px;font-size:0.78rem;border-radius:6px;text-decoration:none">Voir</a>
+          </div>
+        </div>
+        <div class="job-row" style="opacity:0.6">
+          <div class="job-info">
+            <div class="job-title-sm">Analyste Business Intelligence</div>
+            <div class="job-company-sm">BNP Paribas · Paris</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="pct-badge pct-blue">75% match</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section id="entreprises">
+  <div class="section-label reveal">Pour vous</div>
+  <h2 class="reveal">Une solution pour<br><span style="color:var(--accent)">chaque besoin.</span></h2>
+  <p class="section-desc reveal">Que vous soyez en recherche d'emploi ou en quête de talents, SmartJob s'adapte à votre profil.</p>
+
+  <div class="audience-grid reveal">
+    <div class="audience-card candidates">
+      <span class="audience-emoji">🎓</span>
+      <div class="audience-title">Candidats &<br>Jeunes diplômés</div>
+      <p class="audience-desc">Transformez votre recherche d'emploi. Notre IA analyse votre profil et vous connecte uniquement aux offres qui vous correspondent vraiment.</p>
+      <ul class="checklist">
+        <li><span class="check-icon">✓</span>Offres classées par % de compatibilité</li>
+        <li><span class="check-icon">✓</span>Import de CV en un clic</li>
+        <li><span class="check-icon">✓</span>Alertes pour nouvelles offres</li>
+        <li><span class="check-icon">✓</span>Suivi de candidatures en temps réel</li>
+        <li><span class="check-icon">✓</span>Tableau de bord personnalisé</li>
+      </ul>
+      <div style="margin-top:32px">
+        <a href="#inscription" class="btn-primary btn-lg">Créer mon compte gratuit</a>
+      </div>
+    </div>
+
+    <div class="audience-card companies">
+      <span class="audience-emoji">🏢</span>
+      <div class="audience-title">Entreprises &<br>Services RH</div>
+      <p class="audience-desc">Publiez vos offres et recevez automatiquement les candidats les plus compatibles. Réduisez votre temps de recrutement de 60%.</p>
+      <ul class="checklist">
+        <li><span class="check-icon">✓</span>Candidats filtrés par IA avant réception</li>
+        <li><span class="check-icon">✓</span>Tableau de bord RH centralisé</li>
+        <li><span class="check-icon">✓</span>Statistiques avancées de recrutement</li>
+        <li><span class="check-icon">✓</span>Gestion multi-offres et multi-équipes</li>
+        <li><span class="check-icon">✓</span>Réduction des candidatures non pertinentes</li>
+      </ul>
+      <div style="margin-top:32px">
+        <a href="#contact" class="btn-primary btn-lg" style="background:linear-gradient(135deg,var(--accent),var(--accent2))">Nous contacter</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="inscription">
+  <div class="section-label" style="display:inline-block;margin:0 auto 14px">Démarrer maintenant</div>
+  <h2 class="reveal">Prêt à trouver<br><span class="highlight">votre prochain emploi ?</span></h2>
+  <p class="section-desc reveal">Rejoignez plus de 12 000 candidats qui ont déjà trouvé leur poste idéal grâce à SmartJob.</p>
+  <div class="cta-buttons reveal">
+    <a href="#inscription" class="btn-primary btn-lg">Inscription gratuite →</a>
+    <a href="#contact" class="btn-outline btn-lg">Parler à un conseiller</a>
+  </div>
+  <p style="margin-top:20px;font-size:0.82rem;color:var(--muted)">✓ Gratuit pour les candidats &nbsp;·&nbsp; ✓ Aucune carte bancaire requise &nbsp;·&nbsp; ✓ Profil créé en 2 min</p>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-brand">
+    <div class="logo">Smart<span style="color:var(--accent)">Job</span> <span class="logo-dot"></span></div>
+    <p class="footer-desc">La plateforme intelligente de recrutement qui connecte les talents aux meilleures opportunités grâce à l'intelligence artificielle.</p>
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <a href="#" style="width:34px;height:34px;border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;color:var(--muted);text-decoration:none;transition:all 0.2s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">in</a>
+      <a href="#" style="width:34px;height:34px;border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;color:var(--muted);text-decoration:none;transition:all 0.2s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">𝕏</a>
+    </div>
+  </div>
+  <div class="footer-col">
+    <h4>Candidats</h4>
+    <ul>
+      <li><a href="#">Créer un compte</a></li>
+      <li><a href="#">Parcourir les offres</a></li>
+      <li><a href="#">Mon tableau de bord</a></li>
+      <li><a href="#">Importer mon CV</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Entreprises</h4>
+    <ul>
+      <li><a href="#">Publier une offre</a></li>
+      <li><a href="#">Espace recruteur</a></li>
+      <li><a href="#">Tarifs</a></li>
+      <li><a href="#">Cas d'usage</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Informations</h4>
+    <ul>
+      <li><a href="#">À propos</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Mentions légales</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 SmartJob. Tous droits réservés.</p>
+    <p>Propulsé par l'Intelligence Artificielle 🤖</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Animated match bars on scroll
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        e.target.querySelectorAll('.ai-bar-fill').forEach(bar => {
+          const w = bar.style.width;
+          bar.style.width = '0';
+          setTimeout(() => {
+            bar.style.transition = 'width 1s cubic-bezier(0.4,0,0.2,1)';
+            bar.style.width = w;
+          }, 100);
+        });
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.ai-visual').forEach(el => barObserver.observe(el));
+</script>
+</body>
+</html>
